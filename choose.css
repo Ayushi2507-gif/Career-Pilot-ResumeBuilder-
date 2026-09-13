@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+@property --angle{
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root{
+  --indigo:#5B4FE9;
+  --indigo-dark:#4038B8;
+  --violet:#8B5CF6;
+  --cyan:#22D3EE;
+  --pink:#FF4FA3;
+  --amber:#FFC93C;
+  --ink:#12142B;
+  --gray:#5B6072;
+  --border:#9ca3af;
+
+  --brand: linear-gradient(135deg, var(--indigo), var(--violet));
+  --ring: conic-gradient(from var(--angle), var(--indigo), var(--cyan), var(--pink), var(--amber), var(--indigo));
+}
+
+/* color intentionally not set on the universal selector — see
+   login.css for why that caused low-contrast text before. */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", system-ui, sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--ink);
+    background: #fff;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:#5b5fff22;
+    border-radius:50%;
+    left:-200px;
+    top:-250px;
+    filter:blur(120px);
+    z-index:-1;
+    animation:float1 12s infinite alternate;
+}
+body::after{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:#00d4ff22;
+    right:-180px;
+    bottom:-180px;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+    animation:float2 10s infinite alternate;
+}
+@keyframes float1{ from{ transform:translateY(0); } to{ transform:translateY(80px); } }
+@keyframes float2{ from{ transform:translateY(0); } to{ transform:translateY(-70px); } }
+@keyframes spin-angle{ to{ --angle:360deg; } }
+
+.back-home{
+    position: fixed;
+    top: 22px;
+    left: 26px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray);
+    text-decoration: none;
+    z-index: 10;
+    transition: color .2s ease;
+}
+.back-home:hover{ color: var(--indigo); }
+.back-home i{ font-size: 18px; }
+
+.container{
+    position: relative;
+    width: 950px;
+    max-width: 100%;
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 0 25px rgba(91,79,233,0.20);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 40px 50px 40px;
+    background: linear-gradient(135deg, #ffffff 0%, #eef3ff 45%, #dfe2ff 100%);
+    transition: box-shadow .4s ease, transform .4s ease;
+}
+.container:hover{
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.12),
+        0 0 45px rgba(91,79,233,.22);
+    transform:translateY(-4px);
+}
+
+.content{
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--ink);
+}
+
+.content h1{
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ink);
+}
+.logo-mark{
+    font-size: 24px;
+    transform: rotate(45deg);
+    display: inline-block;
+    color: var(--indigo);
+}
+.logo-dot{
+    background:var(--brand);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.subtitle{
+    font-size: 14px;
+    color: var(--gray);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+}
+
+.options{
+    display: flex;
+    gap: 30px;
+}
+
+/* Category cards: lift + glowing halo + shine sweep + icon glow
+   on hover, so picking a path feels like an active choice rather
+   than a flat click target. */
+.option{
+    position: relative;
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px 24px;
+    text-align: left;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.option::before{
+    content:"";
+    position:absolute;
+    top:0; left:-160%;
+    width:55%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.65), transparent);
+    transform:skewX(-20deg);
+    transition:left .85s ease;
+    pointer-events:none;
+}
+
+.option:hover{
+    transform: translateY(-10px);
+    border-color: transparent;
+    box-shadow:
+        0 22px 50px rgba(17,17,40,.15),
+        0 0 0 1px rgba(91,79,233,.35),
+        0 0 30px rgba(91,79,233,.35),
+        0 0 55px rgba(34,211,238,.20);
+}
+.option:hover::before{ left:160%; }
+
+.option i{
+    font-size: 40px;
+    margin-bottom: 18px;
+    color: var(--indigo);
+    display: block;
+    transition: transform .35s ease, color .35s ease, filter .35s ease;
+}
+.option:hover i{
+    transform: scale(1.15) rotate(-4deg);
+    color: var(--pink);
+    filter: drop-shadow(0 0 10px rgba(255,79,163,.55));
+}
+
+.option h2{
+    font-size: 19px;
+    margin-bottom: 16px;
+    color: var(--ink);
+}
+
+.card-divider{
+    border: none;
+    height: 1px;
+    background: #E5E7EB;
+    margin: 16px 0 18px;
+    transition: background .35s ease;
+}
+.option:hover .card-divider{ background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--pink)); }
+
+.option ul{
+    list-style: none;
+    margin-bottom: 26px;
+}
+
+.option ul li{
+    position: relative;
+    font-size: 14px;
+    color: var(--gray);
+    padding-left: 16px;
+    margin-bottom: 8px;
+}
+
+.option ul li::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--indigo);
+}
+
+/* Same rotating "nav-light" ring technique used on the login
+   buttons, so the whole flow feels like one product. */
+.btn{
+    position: relative;
+    width: 100%;
+    height: 45px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 40px;
+    cursor: pointer;
+    font-family: "Poppins";
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+}
+.btn:hover{
+    transform: translateY(-3px);
+    filter: brightness(1.06);
+    box-shadow:
+        0 12px 28px -8px rgba(91,79,233,.5),
+        0 0 22px 2px rgba(34,211,238,.35),
+        0 0 34px 6px rgba(255,79,163,.25);
+}
+.btn::before{
+    content: "";
+    position: absolute;
+    height: 300%;
+    width: 100%;
+    background: linear-gradient(#25252b, var(--indigo), #25252b, var(--violet));
+    top: -100%;
+    left: 0;
+    z-index: -1;
+    transition: .5s;
+}
+.btn:hover::before{
+    top: 0;
+}
+.btn::after{
+    content:"";
+    position:absolute;
+    inset:2px;
+    border-radius:999px;
+    padding:2px;
+    background:var(--ring);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity:0;
+    transition:opacity .35s ease;
+    animation:spin-angle 2.2s linear infinite;
+    pointer-events:none;
+}
+.btn:hover::after, .btn:focus-visible::after, .btn.is-active::after{ opacity:1; }
+
+/* Same fade/slide-in mechanism as the sign-in page. */
+.animation{
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .6s ease;
+    transition-delay: calc(.1s * var(--D));
+}
+.container.active .animation{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ transition-duration: 0.001ms !important; }
+}
+
+@media (max-width: 780px){
+    .options{
+        flex-direction: column;
+    }
+    .container{
+        padding: 45px 28px 35px;
+    }
+    .content h1{
+        font-size: 26px;
+    }
+}

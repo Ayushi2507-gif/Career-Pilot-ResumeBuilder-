@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in — Career Pilot AI</title>
+    <link rel="stylesheet" href="login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <a href="index.html" class="back-home">
+        <i class='bx bx-arrow-back'></i> Back to home
+    </a>
+
+    <div class="container">
+        <div class="curved-shape"></div>
+        <div class="curved-shape2"></div>
+        
+        <div class="form_box Login">
+            <h2 class="animation" style="--D:0; --S:21">
+                <span class="logo-mark">✈</span> Career Pilot<span class="logo-dot">AI</span>
+            </h2>
+            <form id="loginForm" action="#" onsubmit="return false;">
+                <div class="input-box animation" style="--D:1; --S:22">
+                    <input type="text" required>
+                    <label for="">Username</label>
+                    <i class='bx bxs-user'></i>
+                </div>
+                <div class="input-box animation" style="--D:2; --S:23">
+                    <input type="password" required>
+                    <label for="">Password</label>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+                <div class="input-box animation" style="--D:3; --S:24">
+                    <button class="btn" type="submit">Log in</button>
+                </div>
+                <div class="regi_link animation" style="--D:4; --S:25">
+                    <p>Don't have an account? <a href="#" class="SignUpLink">Sign up</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-content Login">
+            <h2 class="animation" style="--D:0; --S:20;">Welcome back</h2>
+            <p class="animation" style="--D:1; --S:21;">Build your career with AI</p>
+        </div>
+
+        <div class="form_box Register">
+            <h2 class="animation" style="--li:17; --S:0;">
+                <span class="logo-mark">✈</span> Career Pilot<span class="logo-dot">AI</span>
+            </h2>
+            <form id="registerForm" action="#" onsubmit="return false;">
+                <div class="input-box animation" style="--li:18; --S:1;">
+                    <input type="text" required>
+                    <label for="">Username</label>
+                    <i class='bx bxs-user'></i>
+                </div>
+                <div class="input-box animation" style="--li:18; --S:1;">
+                    <input type="email" required>
+                    <label for="">Email</label>
+                    <i class='bx bxs-envelope'></i>
+                </div>
+                <div class="input-box animation" style="--li:19; --S:2;">
+                    <input type="password" required>
+                    <label for="">Password</label>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+                <div class="input-box animation" style="--li:20; --S:3;">
+                    <button class="btn" type="submit">Register</button>
+                </div>
+                <div class="regi_link animation" style="--li:21; --S:4;">
+                    <p>Already have an account? <a href="#" class="SignInLink">Sign in</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-content Register">
+            <h2 class="animation" style="--li:17; --S:0;">Create account</h2>
+            <p class="animation" style="--li:18; --S:1;">Start your career journey</p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

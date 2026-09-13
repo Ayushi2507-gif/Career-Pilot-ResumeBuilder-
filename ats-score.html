@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your ATS Score</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    margin: 0;
+  }
+  h2 {
+    color: #222;
+    margin-bottom: 30px;
+  }
+  .chart-container {
+    width: 260px;
+    height: 260px;
+    position: relative;
+    animation: popIn 0.6s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  #scoreText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    font-weight: bold;
+    color: #222;
+  }
+  #scoreEmoji {
+    font-size: 22px;
+    margin-top: -5px;
+  }
+  .feedback-card {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    width: 450px;
+    max-width: 90%;
+    margin-top: 35px;
+    animation: fadeUp 0.6s ease-out 0.2s both;
+  }
+  @keyframes fadeUp {
+    from { transform: translateY(15px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .feedback-title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .positive-title { color: #2ecc71; }
+  .warning-title { color: #e67e22; }
+  .reason-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #444;
+    display: flex;
+    align-items: flex-start;
+  }
+  .reason-item:last-child { border-bottom: none; }
+  .reason-icon { margin-right: 8px; }
+  button {
+    margin-top: 22px;
+    padding: 13px 28px;
+    background: #4A90D9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  button:hover { background: #3a7bc0; }
+</style>
+</head>
+<body>
+
+<h2>Your ATS Score</h2>
+<div class="chart-container">
+  <canvas id="scoreChart"></canvas>
+  <div id="scoreText">0%</div>
+</div>
+
+<div class="feedback-card" id="feedbackCard"></div>
+
+<button id="actionBtn"></button>
+<button id="downloadBtn" style="margin-left: 12px; background: #2ecc71;"></button>
+
+<script>
+  const scoreData = JSON.parse(localStorage.getItem("atsScoreData"));
+  const finalScore = scoreData.ats_score;
+
+  // Score ke hisaab se color
+  let color = "#e74c3c";
+  if (finalScore >= 70) color = "#2ecc71";
+  else if (finalScore >= 40) color = "#f1c40f";
+
+  // Donut chart banao
+  new Chart(document.getElementById("scoreChart"), {
+    type: "doughnut",
+    data: {
+      datasets: [{
+        data: [finalScore, 100 - finalScore],
+        backgroundColor: [color, "#eeeeee"],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: "75%",
+      animation: { animateRotate: true, duration: 1200 },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } }
+    }
+  });
+
+  // Number ko 0 se score tak animate karke count-up dikhao
+  let current = 0;
+  const scoreTextEl = document.getElementById("scoreText");
+  const countInterval = setInterval(() => {
+    current += 2;
+    if (current >= finalScore) {
+      current = finalScore;
+      clearInterval(countInterval);
+    }
+    scoreTextEl.textContent = current + "%";
+  }, 20);
+
+  // Feedback card banate hain
+
+  const feedbackCard = document.getElementById("feedbackCard");
+  const actionBtn = document.getElementById("actionBtn");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  if (scoreData.has_missing_fields) {
+    let html = `<div class="feedback-title warning-title">⚠️ Here's why your score isn't higher:</div>`;
+    scoreData.missing_fields.forEach(item => {
+      html += `<div class="reason-item"><span class="reason-icon">❌</span> ${item.message}</div>`;
+    });
+    feedbackCard.innerHTML = html;
+  } else {
+    feedbackCard.innerHTML = `
+      <div class="feedback-title positive-title">✅ Excellent! Your resume is fully optimized.</div>
+      <div class="reason-item">All key sections are filled — recruiters and ATS systems will read this cleanly.</div>
+    `;
+  }
+
+  // Dono buttons hamesha dikhenge
+  actionBtn.textContent = scoreData.has_missing_fields ? "Fill Missing Details" : "Improve Further";
+  actionBtn.onclick = function() {
+    localStorage.setItem("missingFieldsList", JSON.stringify(scoreData.missing_fields));
+    window.location.href = "refill.html";
+  };
+
+  downloadBtn.textContent = "Download Resume PDF";
+  downloadBtn.onclick = function() {
+    window.location.href = "pdf-export.html";
+  };
+</script>
+
+</body>
+</html>

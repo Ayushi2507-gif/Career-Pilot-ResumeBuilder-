@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CareerPilot AI - Chat</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .chat-container {
+    width: 500px;
+    max-width: 95%;
+    margin-top: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+  }
+  .chat-header {
+    background: #4A90D9;
+    color: white;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    font-weight: bold;
+  }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  .message {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    max-width: 75%;
+    line-height: 1.4;
+  }
+  .ai-message { background: #e8e8e8; color: #333; align-self: flex-start; }
+  .user-message { background: #4A90D9; color: white; align-self: flex-end; }
+  .chat-input-area {
+    display: flex;
+    padding: 12px;
+    border-top: 1px solid #ddd;
+  }
+  #userInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+  }
+  #sendBtn {
+    margin-left: 10px;
+    padding: 10px 20px;
+    background: #4A90D9;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  #skipBtn {
+    margin-left: 8px;
+    padding: 10px 16px;
+    background: #ccc;
+    color: #333;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  #skipBtn:hover { background: #bbb; }
+  #sendBtn:hover { background: #3a7bc0; }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">CareerPilot AI Assistant</div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-area">
+    <input type="text" id="userInput" placeholder="Type your answer...">
+    <button id="skipBtn">Skip</button>
+    <button id="sendBtn">Send</button>
+  </div>
+</div>
+
+<script>
+  const BACKEND_URL = "http://127.0.0.1:5001";
+  const userId = "user_" + Math.random().toString(36).substring(2, 10);
+  let collectedData = {};
+  let currentKey = null;
+  let inFollowupMode = false;
+
+  const chatMessages = document.getElementById("chatMessages");
+  const userInput = document.getElementById("userInput");
+  const sendBtn = document.getElementById("sendBtn");
+
+  function addMessage(text, sender) {
+    const msgDiv = document.createElement("div");
+    msgDiv.classList.add("message");
+    msgDiv.classList.add(sender === "ai" ? "ai-message" : "user-message");
+    msgDiv.textContent = text;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  async function startChat() {
+    const category = localStorage.getItem("selectedCategory") || "student_fresher";
+    const response = await fetch(`${BACKEND_URL}/start-chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: userId, category: category })
+    });
+    const data = await response.json();
+    currentKey = data.key;
+    addMessage(data.question, "ai");
+  }
+
+  async function continueMainChat(answer) {
+    const response = await fetch(`${BACKEND_URL}/chat-step`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: userId, answer: answer })
+    });
+    const data = await response.json();
+
+    if (data.done) {
+      collectedData = data.collected_data;
+      addMessage("Great! I have all the information I need. Generating your resume now...", "ai");
+      localStorage.setItem("resumeData", JSON.stringify(collectedData));
+      setTimeout(() => { window.location.href = "resume-editor.html"; }, 2000);
+    } else {
+      currentKey = data.key;
+      addMessage(data.question, "ai");
+    }
+  }
+
+  async function runFollowup(originalAnswer) {
+    const response = await fetch(`${BACKEND_URL}/generate-followup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: userId, project_answer: originalAnswer })
+    });
+    const data = await response.json();
+
+    if (!data.followup_needed) {
+      continueMainChat(originalAnswer);
+      return;
+    }
+
+    addMessage("Tell me a bit more about this project:", "ai");
+    addMessage(data.first_question, "ai");
+  }
+
+  async function sendFollowupAnswer(answer) {
+    const response = await fetch(`${BACKEND_URL}/followup-step`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: userId, answer: answer })
+    });
+    const data = await response.json();
+
+    if (data.done) {
+      addMessage("Great, that gives a much stronger project description!", "ai");
+      continueMainChat(data.final_project_description);
+      inFollowupMode = false;
+    } else {
+      addMessage(data.next_question, "ai");
+    }
+  }
+
+  async function sendAnswer() {
+    const answer = userInput.value.trim();
+    if (!answer) return;
+
+    addMessage(answer, "user");
+    userInput.value = "";
+
+    if (inFollowupMode) {
+      await sendFollowupAnswer(answer);
+      return;
+    }
+
+    if (currentKey === "projects" && answer.split(" ").length < 12) {
+      inFollowupMode = true;
+      await runFollowup(answer);
+    } else {
+      await continueMainChat(answer);
+    }
+  }
+
+  sendBtn.addEventListener("click", sendAnswer);
+  userInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendAnswer();
+  });
+
+  document.getElementById("skipBtn").addEventListener("click", async function() {
+    addMessage("(skipped)", "user");
+    if (inFollowupMode) {
+      inFollowupMode = false;
+    }
+    await continueMainChat("");
+  });
+
+  startChat();
+</script>
+
+</body>
+</html>

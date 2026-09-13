@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Pilot AI — Build a resume recruiters actually read</title>
+<meta name="description" content="Career Pilot AI turns your experience into a resume recruiters actually read — tailored, ATS-ready, and rewritten in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="logo">
+      <span class="logo-mark">✈</span>
+      <span class="logo-text">Career Pilot<span class="logo-dot">AI</span></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-menu" id="navMenu">
+      <a href="#how" class="pill pill-fill">Resume Builder</a>
+      <a href="#score" class="pill pill-outline">ATS Score</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="login.html" class="login-link">Log in</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO — the boarding pass ============ -->
+<section class="hero">
+  <div class="runway-glow" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+
+    <div class="hero-copy">
+      <span class="eyebrow">✈ BOARDING PASS · CAREER_PILOT.AI</span>
+      <h1>Your career has<br>a <span class="highlight">departure gate.</span></h1>
+      <p class="hero-sub">Check in your experience. Career Pilot AI rewrites, tailors and ATS-scores your resume — so the next flight out is the job you actually want.</p>
+
+      <a href="login.html" class="btn-cta">
+        Get My Boarding Pass <span class="arrow">›</span>
+      </a>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">2 min</span>
+          <span class="hero-stat-label">avg. check-in time</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">94%</span>
+          <span class="hero-stat-label">avg. ATS match</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">free, no card needed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="flight-path" aria-hidden="true">
+        <svg viewBox="0 0 520 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <path id="flightPath" d="M12,392 C170,300 150,150 500,40" />
+        </svg>
+        <span class="plane-marker">✈</span>
+      </div>
+
+      <div class="pass">
+        <div class="pass-top">
+          <div class="pass-row">
+            <span class="pass-tag">Boarding Pass</span>
+            <span class="pass-tag">Class · AI Premium</span>
+          </div>
+
+          <div class="pass-route">
+            <div class="pass-city">
+              <span class="pass-code">YOU</span>
+              <span class="pass-city-name">Job Seeker</span>
+            </div>
+            <span class="pass-plane">✈</span>
+            <div class="pass-city right">
+              <span class="pass-code">HRD</span>
+              <span class="pass-city-name">Dream Role</span>
+            </div>
+          </div>
+
+          <div class="pass-fields">
+            <div class="pass-field">
+              <span class="pass-field-label">Passenger</span>
+              <span class="pass-field-value">Your Resume</span>
+            </div>
+            <div class="pass-field">
+              <span class="pass-field-label">Seat</span>
+              <span class="pass-field-value">R3-SUM3</span>
+            </div>
+            <div class="pass-field">
+              <span class="pass-field-label">Gate</span>
+              <span class="pass-field-value">ATS-01</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pass-notch" aria-hidden="true">
+          <span class="notch left"></span>
+          <span class="pass-dash"></span>
+          <span class="notch right"></span>
+        </div>
+
+        <div class="pass-bottom">
+          <div class="barcode" aria-hidden="true"></div>
+          <div class="pass-score">
+            <span class="pass-score-num">96%</span>
+            <span class="pass-score-label">ATS<br>Match</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="runway-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features">
+  <div class="features-inner">
+    <div class="feature">
+      <span class="feature-icon">⚡</span>
+      <h3>Rewritten in minutes</h3>
+      <p>Generate a complete, recruiter-ready resume from your raw experience in under 2 minutes.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🎯</span>
+      <h3>Tailored per job</h3>
+      <p>Every section is optimized against the role you're targeting, not a generic template.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">✅</span>
+      <h3>ATS-checked</h3>
+      <p>Know your match score before you apply, and fix what's holding you back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLIGHT PLAN / HOW IT WORKS ============ -->
+<section class="plan" id="how">
+  <h2>Your flight plan</h2>
+  <p class="section-sub">Three legs from where you are to where you're headed.</p>
+
+  <div class="legs">
+    <div class="leg-line" aria-hidden="true"></div>
+
+    <div class="leg">
+      <div class="leg-badge">Leg 01 · Check-in</div>
+      <h3>Tell us about yourself</h3>
+      <p>Add your experience, education, and the role you're aiming for.</p>
+    </div>
+    <div class="leg">
+      <div class="leg-badge">Leg 02 · Boarding</div>
+      <h3>AI tailors your resume</h3>
+      <p>Career Pilot AI rewrites and aligns your resume with recruiter expectations.</p>
+    </div>
+    <div class="leg">
+      <div class="leg-badge">Leg 03 · Takeoff</div>
+      <h3>Get hired faster</h3>
+      <p>Download an ATS-optimized resume and start applying instantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCORE / INSTRUMENT PANEL ============ -->
+<section class="score" id="score">
+  <div class="score-card">
+    <div class="score-copy">
+      <span class="eyebrow eyebrow-light">✈ INSTRUMENT PANEL</span>
+      <h2>Know your altitude before you apply</h2>
+      <p>Every resume gets checked against real ATS rules — keyword match, formatting, and clarity — so you're not guessing whether it'll even land.</p>
+    </div>
+    <div class="score-gauge">
+      <div class="gauge">
+        <svg viewBox="0 0 200 200" width="200" height="200">
+          <circle class="gauge-track" cx="100" cy="100" r="86"></circle>
+          <circle class="gauge-fill" cx="100" cy="100" r="86"></circle>
+        </svg>
+        <div class="gauge-center">
+          <span class="gauge-num">94%</span>
+          <span class="gauge-unit">ATS MATCH</span>
+        </div>
+      </div>
+      <p class="ring-label">Cruising altitude reached</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <h2>Pre-flight questions</h2>
+  <div class="faq-list">
+    <details open>
+      <summary>Is Career Pilot AI free to use?</summary>
+      <p>Yes — this is built for a student hackathon project. Every feature on this page is free, no account required.</p>
+    </details>
+    <details>
+      <summary>What file formats can I export?</summary>
+      <p>PDF, formatted to survive most applicant tracking systems without breaking layout.</p>
+    </details>
+    <details>
+      <summary>Does it store my data?</summary>
+      <p>Your draft stays in your browser session for this demo. It's a prototype, not a product.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">✈</span>
+      <span class="logo-text">Career Pilot<span class="logo-dot">AI</span></span>
+    </a>
+    <p>© 2026 Career Pilot AI — a student hackathon project.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
