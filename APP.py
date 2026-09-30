@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import google.generativeai as genai
 import os
@@ -57,7 +57,13 @@ user_sessions = {}
 # ---------------------------------------------------
 @app.route("/")
 def home():
-    return jsonify({"message": "CareerPilot backend chal raha hai!"})
+    return send_from_directory(app.root_path, "index.html")
+
+@app.route("/<filename>")
+def serve_frontend(filename):
+    if filename.endswith((".html", ".css", ".js")):
+        return send_from_directory(app.root_path, filename)
+    return jsonify({"error": "File not found"}), 404
 
 # ---------------------------------------------------
 # Chat start — after category selection,the calls started
